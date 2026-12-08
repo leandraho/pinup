@@ -1,5 +1,7 @@
 # Pinup (local prototype)
 
+**Live:** https://leandraho.github.io/pinup/
+
 The Pinup test prototype, running on its own page instead of as a Claude artifact.
 
 ## Run it
