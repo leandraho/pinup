@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample project page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 960px; height: 600px; box-sizing: border-box; background: #232A45; position: relative; overflow: hidden; font-family: 'Instrument Sans', system-ui, sans-serif">
+  <img src="assets/illustration.jpg" alt="Illustration of a unicorn and a girl with pink hair" draggable="false" style="position: absolute; left: 150px; top: 0; width: 659px; height: auto; max-width: none; user-select: none; pointer-events: none">
+  <div style="position: absolute; left: 20px; bottom: 16px; padding: 4px 10px; border-radius: 8px; background: rgba(20, 24, 44, 0.7); color: #EDEFF7; font-size: 14px">{{label}}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"page":{"editor":"int","default":0,"min":0,"max":0},"version":{"editor":"int","default":1,"min":1,"max":2},"$preview":{"width":960,"height":600}}'>
+// The sample project is one illustration (2000 x 1821), fitted inside a 960 x 600 page.
+class Component extends DCLogic {
+renderVals() {
+const v = Number(this.props.version ?? 1) >= 2 ? 'v2' : 'v1';
+return { label: 'illustration · ' + v };
+}
+}
+</script>
+</body>
+</html>
