@@ -515,6 +515,9 @@ main h1.serif,main h2.serif,.card h1.serif,.card h2.serif{font-weight:600 !impor
                   <sc-if value="{{c.isArt}}" hint-placeholder-val="{{ true }}">
                     <img class="proj-zoom" src="assets/illustration.jpg" alt="" draggable="false">
                   </sc-if>
+                <sc-if value="{{c.isImg}}" hint-placeholder-val="{{ false }}">
+                  <img class="proj-zoom" src="{{c.img}}" alt="" draggable="false" style="object-position: 50% 30%">
+                </sc-if>
                 <sc-if value="{{c.isZine}}" hint-placeholder-val="{{ false }}">
                   <div class="proj-zoom" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center">
                     <span class="fan-a" style="width: 34%; height: 70%; background: var(--paper); border: 1px solid var(--ink); display: flex; flex-direction: column; gap: 6%; padding: 6%; box-sizing: border-box"><span style="height: 30%; background: #CF2F49"></span><span style="height: 5%; background: var(--ink)"></span><span style="height: 5%; width: 70%; background: var(--ink); opacity: .5"></span></span>
@@ -1360,9 +1363,12 @@ const R1_DONE = { r1a: true, r1c: true, r1d: true };
 // where clips land when presenting at a wall (page, x, y), as if matched from the transcript
 const WALL_SPOTS = [[0, 420, 320], [0, 578, 379], [0, 331, 132], [0, 700, 120], [0, 250, 300], [0, 640, 520]];
 const STATIC_PROJECTS = [
-  { title: 'Zine spread', tag: 'IXD 415', due: '2026-12-12', priority: 'medium', todo: 3, cover: 'zine', active: true },
-  { title: 'Poster series', tag: 'Misc.', cover: 'poster', finished: 'Nov 14', active: false },
-  { title: 'Type specimen', tag: 'Misc.', cover: 'type', finished: 'Oct 30', active: false }
+  { title: 'Terrahaus pop-up', tag: 'IXD 415', due: '2026-12-04', priority: 'high', todo: 2, cover: 'img', img: 'assets/portfolio/terrahaus.jpg', active: true },
+  { title: 'Credify app', tag: 'IXD 432', due: '2026-12-10', priority: 'medium', todo: 4, cover: 'img', img: 'assets/portfolio/credify.png', active: true },
+  { title: 'Current headphones launch', tag: 'Misc.', due: '2026-12-15', priority: 'low', todo: 1, cover: 'img', img: 'assets/portfolio/current.jpg', active: true },
+  { title: 'Shawshank poster series', tag: 'IXD 415', todo: 3, cover: 'img', img: 'assets/portfolio/shawshank.png', active: true },
+  { title: 'Prolog dashboard', tag: 'IXD 432', todo: 0, cover: 'img', img: 'assets/portfolio/prolog.jpg', active: true },
+  { title: 'Amore typeface', tag: 'Misc.', todo: 0, cover: 'img', img: 'assets/portfolio/amore.jpg', active: true }
 ];
 // the prototype pretends today is Dec 1, 2026 so due dates read the same for every tester
 const TODAY_D = new Date(2026, 11, 1);
@@ -1385,7 +1391,7 @@ const dueInfo = (iso) => {
   const rel = days < 0 ? ' · overdue' : days === 0 ? ' · today' : days === 1 ? ' · tomorrow' : days <= 7 ? ' · in ' + days + ' days' : '';
   return { dueLabel: 'due ' + md + rel, dueTs: d.getTime(), dueSoon: days <= 4 };
 };
-const coverFlags = (cover, w) => ({ isArt: cover === 'art', isZine: cover === 'zine', isPoster: cover === 'poster', isType: cover === 'type',
+const coverFlags = (cover, w) => ({ isArt: cover === 'art', isImg: cover === 'img', isZine: cover === 'zine', isPoster: cover === 'poster', isType: cover === 'type',
   coverBg: cover === 'poster' ? '#F4ECE4' : cover === 'type' ? '#EEF3F0' : cover === 'zine' ? '#EFE7EE' : '#232A45', artScale: (w / 960).toFixed(4), aaSize: Math.round(w / 6) + 'px' });
 const BARS = Array.from({ length: 48 }, (_, i) => 20 + Math.round(75 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.19))));
 const QR = (() => {
