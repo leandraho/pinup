@@ -85,6 +85,21 @@ main.home-main::before{background:linear-gradient(180deg,var(--card-a,#FDFBF7) 0
 .pcover > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%}
 .pcard h3{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:400;font-size:22px;color:var(--home-ink,#47212C)}
 .pmeta{font-size:14px;color:var(--ink-soft,#7A5A63)}
+.archive{margin-top:56px;padding-top:16px}
+.archive-tab{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:16px 20px;border:1px solid var(--home-ink,#47212C);border-radius:0 10px 10px 10px;background:color-mix(in srgb,var(--accent) 38%,var(--paper));color:var(--home-ink,#47212C);cursor:pointer;text-align:left;font:inherit;transition:background-color 300ms cubic-bezier(.22,1,.36,1)}
+.archive-tab::before{content:"";position:absolute;left:-1px;top:-15px;width:132px;height:15px;border:1px solid var(--home-ink,#47212C);border-bottom:none;border-radius:9px 9px 0 0;background:inherit}
+.archive-tab:hover{background:color-mix(in srgb,var(--accent) 55%,var(--paper))}
+.archive-tab:focus-visible{outline:3px solid var(--home-ink,#47212C);outline-offset:3px}
+.archive-name{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:600;font-size:22px}
+.archive-chev{margin-left:auto;font-size:26px;line-height:1;transition:rotate 380ms cubic-bezier(.22,1,.36,1)}
+.archive-tab[aria-expanded="true"] .archive-chev{rotate:90deg}
+.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;padding:26px 18px 18px;border:1px solid var(--home-ink,#47212C);border-top:none;border-radius:0 0 10px 10px;background:color-mix(in srgb,var(--accent) 16%,var(--paper));margin-top:-1px}
+.archive-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--home-ink,#47212C);border-radius:8px;rotate:var(--tilt,0deg)}
+.archive-card:hover{rotate:0deg}
+.archive-card h3{margin:0;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:400;font-size:16px;color:var(--home-ink,#47212C)}
+.archive-card .pmeta{font-size:12.5px}
+.pcover.archive-cover{height:104px}
+@media (prefers-reduced-motion:reduce){.archive-card{rotate:0deg}.archive-chev{transition:none}}
 .pactions{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;width:256px}
 .pactions .b{min-width:180px}
 .side-tab{position:absolute;left:67.33px;width:162.97px;height:55.35px;border-radius:11px;background:#FDB3C4;opacity:.48;z-index:1}
@@ -564,6 +579,40 @@ main h1.serif,main h2.serif,.card h1.serif,.card h2.serif{font-weight:600 !impor
               </article>
             </sc-for>
           </div>
+          <sc-if value="{{hasShelf}}" hint-placeholder-val="{{ true }}">
+            <section class="archive" aria-label="Archive">
+              <button type="button" class="archive-tab" aria-expanded="{{archiveOpen}}" onClick="{{toggleArchive}}">
+                <svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4.5a2 2 0 0 1 2-2h6l2.5 3h10.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-19a2 2 0 0 1-2-2z"></path><path d="M1.5 9h23"></path></svg>
+                <span class="archive-name">archive</span>
+                <span class="pmeta">{{shelfCount}} · past work</span>
+                <span class="archive-chev" aria-hidden="true">›</span>
+              </button>
+              <sc-if value="{{archiveOpen}}" hint-placeholder-val="{{ false }}">
+                <div class="archive-grid">
+                  <sc-for list="{{shelfCards}}" as="c" hint-placeholder-count="3">
+                    <article class="proj-card archive-card" style="--tilt: {{c.tilt}}">
+                      <sc-if value="{{c.isSample}}" hint-placeholder-val="{{ true }}">
+                        <button type="button" class="card-del" aria-label="{{c.delLabel}}" title="delete project" onClick="{{c.askDelete}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M6 7l1 13h10l1-13"></path><path d="M9 7V4h6v3"></path></svg></button>
+                      </sc-if>
+                      <div class="pcover archive-cover" aria-hidden="true">
+                        <sc-if value="{{c.isImg}}" hint-placeholder-val="{{ true }}">
+                          <img class="proj-zoom" src="{{c.img}}" alt="" draggable="false" style="object-position: 50% 30%">
+                        </sc-if>
+                        <sc-if value="{{c.isArt}}" hint-placeholder-val="{{ false }}">
+                          <img class="proj-zoom" src="assets/illustration.jpg" alt="" draggable="false">
+                        </sc-if>
+                      </div>
+                      <h3 class="proj-name">{{c.title}}</h3>
+                      <span class="pmeta">{{c.shelfNote}}</span>
+                      <sc-if value="{{c.isLive}}" hint-placeholder-val="{{ false }}">
+                        <button type="button" class="lnk" onClick="{{c.unshelve}}">bring back</button>
+                      </sc-if>
+                    </article>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </section>
+          </sc-if>
           </div>
         </main>
       </div>
@@ -1392,12 +1441,12 @@ const R1_DONE = { r1a: true, r1c: true, r1d: true };
 // where clips land when presenting at a wall (page, x, y), as if matched from the transcript
 const WALL_SPOTS = [[0, 420, 320], [0, 578, 379], [0, 331, 132], [0, 700, 120], [0, 250, 300], [0, 640, 520]];
 const STATIC_PROJECTS = [
-  { title: 'Terrahaus pop-up', tag: 'IXD 415', due: '2026-12-04', priority: 'high', todo: 2, cover: 'img', img: 'assets/portfolio/terrahaus.jpg', active: true },
-  { title: 'Credify app', tag: 'IXD 432', due: '2026-12-10', priority: 'medium', todo: 4, cover: 'img', img: 'assets/portfolio/credify.png', active: true },
-  { title: 'Current headphones launch', tag: 'Misc.', due: '2026-12-15', priority: 'low', todo: 1, cover: 'img', img: 'assets/portfolio/current.jpg', active: true },
-  { title: 'Shawshank poster series', tag: 'IXD 415', todo: 3, cover: 'img', img: 'assets/portfolio/shawshank.png', active: true },
-  { title: 'Prolog dashboard', tag: 'IXD 432', todo: 0, cover: 'img', img: 'assets/portfolio/prolog.jpg', active: true },
-  { title: 'Amore typeface', tag: 'Misc.', todo: 0, cover: 'img', img: 'assets/portfolio/amore.jpg', active: true }
+  { title: 'Terrahaus pop-up', note: '2025 · pop-up event', cover: 'img', img: 'assets/portfolio/terrahaus.jpg', active: false },
+  { title: 'Credify app', note: '2025 · fintech app', cover: 'img', img: 'assets/portfolio/credify.png', active: false },
+  { title: 'Current headphones launch', note: '2025 · product launch', cover: 'img', img: 'assets/portfolio/current.jpg', active: false },
+  { title: 'Shawshank poster series', note: '2025 · poster series', cover: 'img', img: 'assets/portfolio/shawshank.png', active: false },
+  { title: 'Prolog dashboard', note: '2025 · dashboard', cover: 'img', img: 'assets/portfolio/prolog.jpg', active: false },
+  { title: 'Amore typeface', note: '2025 · modular typeface', cover: 'img', img: 'assets/portfolio/amore.jpg', active: false }
 ];
 // the prototype pretends today is Dec 1, 2026 so due dates read the same for every tester
 const TODAY_D = new Date(2026, 11, 1);
@@ -1830,7 +1879,7 @@ class Component extends DCLogic {
     });
     let active = projRows.filter((c) => !shelved[c.id]).concat(STATIC_PROJECTS.filter((c) => c.active && !hidden[c.title])).map(toCard);
     active = active.map((c) => Object.assign(c, { dueColor: c.dueSoon ? '#CF2F49' : 'var(--ink)', dueWeight: c.dueSoon ? 600 : 400 }));
-    const allTags = [...new Set(projRows.map((c) => c.tag).concat(STATIC_PROJECTS.map((c) => c.tag)))];
+    const allTags = [...new Set(projRows.map((c) => c.tag).concat(STATIC_PROJECTS.filter((c) => c.active).map((c) => c.tag)))];
     const homeTag = (allTags.indexOf(s.homeTag) >= 0 || (s.customClasses || []).indexOf(s.homeTag) >= 0) ? s.homeTag : 'all';
     if (homeTag !== 'all') active = active.filter((c) => c.tag === homeTag);
     // "Recent": your own projects first, newest first, then the samples
@@ -1839,7 +1888,7 @@ class Component extends DCLogic {
     const classGroups = [...new Set(active.map((c) => c.tag))]
       .sort((a, b) => (a === 'no class yet') - (b === 'no class yet') || (!active.some((c) => c.tag === a && c.isLive)) - (!active.some((c) => c.tag === b && c.isLive)) || a.localeCompare(b))
       .map((t) => { const cards = active.filter((c) => c.tag === t); return { name: t, count: cards.length + (cards.length === 1 ? ' project' : ' projects'), cards: cards }; });
-    const shelfCards = STATIC_PROJECTS.filter((c) => !c.active && !hidden[c.title]).map((c) => Object.assign({}, c, coverFlags(c.cover, 136), { isLive: false, shelfNote: c.tag + ' · ' + c.finished, askDelete: askDelete(c), delLabel: 'Delete ' + c.title }))
+    const shelfCards = STATIC_PROJECTS.filter((c) => !c.active && !hidden[c.title]).map((c) => Object.assign({}, c, coverFlags(c.cover, 136), { isLive: false, isSample: true, shelfNote: c.note || (c.tag + ' · ' + c.finished), askDelete: askDelete(c), delLabel: 'Delete ' + c.title }))
       .concat(projRows.filter((c) => shelved[c.id]).map((c) => Object.assign({}, c, coverFlags('art', 136), { isLive: true, shelfNote: c.tag, askDelete: askDelete(c), delLabel: 'Delete ' + c.title,
         unshelve: () => { const next = Object.assign({}, shelved); delete next[c.id]; this.setState({ shelved: next }); } })))
       .map((c, i) => Object.assign(c, { tilt: (i % 2 ? 2 : -2) + 'deg' }));
@@ -2069,7 +2118,7 @@ class Component extends DCLogic {
         if (!name) { this.setState({ addingClass: false }); return; }
         const list = (this.state.customClasses || []).filter((t) => t !== name).concat([name]);
         this.setState({ customClasses: list, [this.state.screen === 'tasks' ? 'taskTag' : 'homeTag']: name, addingClass: false });
-      }, shelfCards: shelfCards,
+      }, shelfCards: shelfCards, hasShelf: shelfCards.length > 0, archiveOpen: !!s.archiveOpen, toggleArchive: () => this.setState({ archiveOpen: !this.state.archiveOpen }),
       shelfCount: shelfCards.length + (shelfCards.length === 1 ? ' project' : ' projects'), tagChips: tagChips,
       classGroups: classGroups,
       showProfile: !!s.profileOpen && shell, profileOpen: !!s.profileOpen ? 'true' : 'false',
